@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Images & Media — CodeHerWay</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+	<nav class="chw-nav">
+		<a href="#" class="chw-nav__logo">Code<span>Her</span>Way</a>
+		<span class="chw-nav__tag">HTML Foundations</span>
+	</nav>
+
+	<header class="article-hero">
+		<div class="article-hero__inner">
+			<p class="article-hero__series">Article 6 of 10 — HTML Foundations</p>
+			<h1 class="article-hero__title">Images & Media</h1>
+			<p class="article-hero__subtitle">A web without images would be boring. Learn how to add images, control their
+				size, write great alt text, and embed video and audio.</p>
+			<div class="article-hero__meta">
+				<span>📖 11 min read</span>
+				<span>🟢 Beginner</span>
+			</div>
+		</div>
+	</header>
+
+	<main class="article-body">
+
+		<nav class="toc">
+			<p class="toc__title">In This Article</p>
+			<ol>
+				<li><a href="#img-tag">The img Tag</a></li>
+				<li><a href="#alt-text">Alt Text (And Why It's Non-Negotiable)</a></li>
+				<li><a href="#image-sizing">Controlling Image Size</a></li>
+				<li><a href="#image-formats">Image Formats: Which to Use</a></li>
+				<li><a href="#figure">The figure & figcaption Elements</a></li>
+				<li><a href="#video">Embedding Video</a></li>
+				<li><a href="#audio">Embedding Audio</a></li>
+				<li><a href="#challenge">Mini Challenge</a></li>
+			</ol>
+		</nav>
+
+		<h2 id="img-tag">The img Tag</h2>
+
+		<p>The <code>&lt;img&gt;</code> tag embeds an image into your page. It's a self-closing tag (no
+			<code>&lt;/img&gt;</code> needed) and requires two essential attributes:</p>
+
+		<div class="code-block">
+			<div class="code-block__header">
+				<div class="code-block__dots"><span></span><span></span><span></span></div>
+				<span>basic image</span>
+			</div>
+			<pre><code><span class="hl-tag">&lt;img</span> <span class="hl-attr">src</span>=<span class="hl-val">"photo.jpg"</span> <span class="hl-attr">alt</span>=<span class="hl-val">"A woman writing code on her laptop"</span><span class="hl-tag">&gt;</span>
+
+<span class="hl-comment">&lt;!-- src = source (where the image file is) --&gt;</span>
+<span class="hl-comment">&lt;!-- alt = alternative text (describes the image) --&gt;</span></code></pre>
+		</div>
+
+		<p>The <code>src</code> can be a <strong>relative path</strong> (a file in your project) or an <strong>absolute
+				URL</strong> (an image hosted elsewhere on the internet):</p>
+
+		<div class="code-block">
+			<div class="code-block__header">
+				<div class="code-block__dots"><span></span><span></span><span></span></div>
+				<span>local vs external images</span>
+			</div>
+			<pre><code><span class="hl-comment">&lt;!-- Local image in your project folder --&gt;</span>
+<span class="hl-tag">&lt;img</span> <span class="hl-attr">src</span>=<span class="hl-val">"images/headshot.jpg"</span> <span class="hl-attr">alt</span>=<span class="hl-val">"My headshot"</span><span class="hl-tag">&gt;</span>
+
+<span class="hl-comment">&lt;!-- External image from the internet --&gt;</span>
+<span class="hl-tag">&lt;img</span> <span class="hl-attr">src</span>=<span class="hl-val">"https://example.com/photo.png"</span> <span class="hl-attr">alt</span>=<span class="hl-val">"Example photo"</span><span class="hl-tag">&gt;</span></code></pre>
+		</div>
+
+		<div class="callout callout--tip">
+			<p>For your own projects, always keep images in a dedicated folder like <code>images/</code> or
+				<code>assets/img/</code>. It keeps your project organized as it grows.</p>
+		</div>
+
+		<h2 id="alt-text">Alt Text (And Why It's Non-Negotiable)</h2>
+
+		<p>The <code>alt</code> attribute provides alternative text that describes the image. It serves three critical
+			purposes:</p>
+
+		<ul>
+			<li><strong>Accessibility:</strong> Screen readers read the alt text aloud to visually impaired users. Without it,
+				they have no idea what the image shows.</li>
+			<li><strong>Broken images:</strong> If the image file can't be loaded, the alt text displays instead.</li>
+			<li><strong>SEO:</strong> Search engines use alt text to understand and index your images.</li>
+		</ul>
+
+		<h3>How to write good alt text</h3>
+
+		<div class="code-block">
+			<div class="code-block__header">
+				<div class="code-block__dots"><span></span><span></span><span></span></div>
+				<span>alt text examples</span>
+			</div>
+			<pre><code><span class="hl-comment">&lt;!-- ❌ BAD — too vague --&gt;</span>
+<span class="hl-tag">&lt;img</span> <span class="hl-attr">src</span>=<span class="hl-val">"team.jpg"</span> <span class="hl-attr">alt</span>=<span class="hl-val">"image"</span><span class="hl-tag">&gt;</span>
+<span class="hl-tag">&lt;img</span> <span class="hl-attr">src</span>=<span class="hl-val">"team.jpg"</span> <span class="hl-attr">alt</span>=<span class="hl-val">"photo"</span><span class="hl-tag">&gt;</span>
+
+<span class="hl-comment">&lt;!-- ❌ BAD — starts with "image of" (screen readers already say "image") --&gt;</span>
+<span class="hl-tag">&lt;img</span> <span class="hl-attr">src</span>=<span class="hl-val">"team.jpg"</span> <span class="hl-attr">alt</span>=<span class="hl-val">"Image of our team"</span><span class="hl-tag">&gt;</span>
+
+<span class="hl-comment">&lt;!-- ✅ GOOD — descriptive and specific --&gt;</span>
+<span class="hl-tag">&lt;img</span> <span class="hl-attr">src</span>=<span class="hl-val">"team.jpg"</span> <span class="hl-attr">alt</span>=<span class="hl-val">"Five team members smiling at a conference table"</span><span class="hl-tag">&gt;</span>
+
+<span class="hl-comment">&lt;!-- ✅ GOOD — for decorative images, use an empty alt --&gt;</span>
+<span class="hl-tag">&lt;img</span> <span class="hl-attr">src</span>=<span class="hl-val">"decorative-border.png"</span> <span class="hl-attr">alt</span>=<span class="hl-val">""</span><span class="hl-tag">&gt;</span></code></pre>
+		</div>
+
+		<div class="callout callout--warning">
+			<p>Never skip the <code>alt</code> attribute entirely. If the image is purely decorative (like a design flourish),
+				use <code>alt=""</code> (empty string). This tells screen readers to skip it. But if the image conveys
+				information, it needs a real description.</p>
+		</div>
+
+		<h2 id="image-sizing">Controlling Image Size</h2>
+
+		<p>You can set dimensions directly in HTML with <code>width</code> and <code>height</code> attributes (in pixels):
+		</p>
+
+		<div class="code-block">
+			<div class="code-block__header">
+				<div class="code-block__dots"><span></span><span></span><span></span></div>
+				<span>sizing</span>
+			</div>
+			<pre><code><span class="hl-comment">&lt;!-- Set both width and height --&gt;</span>
+<span class="hl-tag">&lt;img</span> <span class="hl-attr">src</span>=<span class="hl-val">"photo.jpg"</span> <span class="hl-attr">alt</span>=<span class="hl-val">"My photo"</span> <span class="hl-attr">width</span>=<span class="hl-val">"600"</span> <span class="hl-attr">height</span>=<span class="hl-val">"400"</span><span class="hl-tag">&gt;</span>
+
+<span class="hl-comment">&lt;!-- Set only width — height scales proportionally --&gt;</span>
+<span class="hl-tag">&lt;img</span> <span class="hl-attr">src</span>=<span class="hl-val">"photo.jpg"</span> <span class="hl-attr">alt</span>=<span class="hl-val">"My photo"</span> <span class="hl-attr">width</span>=<span class="hl-val">"400"</span><span class="hl-tag">&gt;</span></code></pre>
+		</div>
+
+		<div class="callout callout--info">
+			<p>Including <code>width</code> and <code>height</code> is actually a performance best practice. It tells the
+				browser how much space to reserve before the image loads, preventing the page from "jumping" as images appear.
+				In practice though, most responsive sizing is done with CSS.</p>
+		</div>
+
+		<h2 id="image-formats">Image Formats: Which to Use</h2>
+
+		<p>Not all image formats are created equal. Here's a quick guide:</p>
+
+		<ul>
+			<li><strong>JPG / JPEG</strong> — Best for photographs. Good quality at small file sizes. Doesn't support
+				transparency.</li>
+			<li><strong>PNG</strong> — Best for graphics, logos, screenshots. Supports transparency. Larger file size than JPG
+				for photos.</li>
+			<li><strong>SVG</strong> — Best for icons, logos, and simple graphics. Scales infinitely (it's vector-based). Tiny
+				file size. Can be styled with CSS.</li>
+			<li><strong>WebP</strong> — Modern format that's smaller than both JPG and PNG with equal quality. Supported by
+				all modern browsers.</li>
+			<li><strong>GIF</strong> — Animated images. Limited color palette. Use sparingly for performance.</li>
+		</ul>
+
+		<div class="callout callout--tip">
+			<p>When in doubt: JPG for photos, PNG for anything that needs transparency, SVG for icons and logos. As you get
+				more advanced, start using WebP for better performance.</p>
+		</div>
+
+		<h2 id="figure">The figure & figcaption Elements</h2>
+
+		<p>When an image needs a caption, wrap it in <code>&lt;figure&gt;</code> with a <code>&lt;figcaption&gt;</code>:</p>
+
+		<div class="code-block">
+			<div class="code-block__header">
+				<div class="code-block__dots"><span></span><span></span><span></span></div>
+				<span>figure with caption</span>
+			</div>
+			<pre><code><span class="hl-tag">&lt;figure&gt;</span>
+  <span class="hl-tag">&lt;img</span> <span class="hl-attr">src</span>=<span class="hl-val">"workspace.jpg"</span>
+       <span class="hl-attr">alt</span>=<span class="hl-val">"Desk with dual monitors and a mechanical keyboard"</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;figcaption&gt;</span>My coding setup — where the magic happens.<span class="hl-tag">&lt;/figcaption&gt;</span>
+<span class="hl-tag">&lt;/figure&gt;</span></code></pre>
+		</div>
+
+		<p>This is more semantic than just putting a <code>&lt;p&gt;</code> tag under an image. It tells browsers and screen
+			readers that the caption is directly related to the image.</p>
+
+		<h2 id="video">Embedding Video</h2>
+
+		<p>HTML5 makes embedding video straightforward with the <code>&lt;video&gt;</code> tag:</p>
+
+		<div class="code-block">
+			<div class="code-block__header">
+				<div class="code-block__dots"><span></span><span></span><span></span></div>
+				<span>local video</span>
+			</div>
+			<pre><code><span class="hl-tag">&lt;video</span> <span class="hl-attr">controls</span> <span class="hl-attr">width</span>=<span class="hl-val">"640"</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;source</span> <span class="hl-attr">src</span>=<span class="hl-val">"tutorial.mp4"</span> <span class="hl-attr">type</span>=<span class="hl-val">"video/mp4"</span><span class="hl-tag">&gt;</span>
+  Your browser doesn't support video.
+<span class="hl-tag">&lt;/video&gt;</span></code></pre>
+		</div>
+
+		<p>Key attributes for <code>&lt;video&gt;</code>:</p>
+
+		<ul>
+			<li><code>controls</code> — Shows play/pause/volume buttons</li>
+			<li><code>autoplay</code> — Starts playing automatically (please don't do this to people)</li>
+			<li><code>muted</code> — Starts muted (required for autoplay to work in most browsers)</li>
+			<li><code>loop</code> — Repeats the video</li>
+			<li><code>poster="thumbnail.jpg"</code> — Image shown before the video plays</li>
+		</ul>
+
+		<h3>Embedding YouTube / Vimeo</h3>
+
+		<p>For YouTube videos, you use an <code>&lt;iframe&gt;</code> instead. YouTube provides the embed code directly —
+			click "Share" then "Embed" on any video:</p>
+
+		<div class="code-block">
+			<div class="code-block__header">
+				<div class="code-block__dots"><span></span><span></span><span></span></div>
+				<span>youtube embed</span>
+			</div>
+			<pre><code><span class="hl-tag">&lt;iframe</span>
+  <span class="hl-attr">width</span>=<span class="hl-val">"560"</span>
+  <span class="hl-attr">height</span>=<span class="hl-val">"315"</span>
+  <span class="hl-attr">src</span>=<span class="hl-val">"https://www.youtube.com/embed/VIDEO_ID_HERE"</span>
+  <span class="hl-attr">title</span>=<span class="hl-val">"Tutorial video"</span>
+  <span class="hl-attr">allowfullscreen</span><span class="hl-tag">&gt;</span>
+<span class="hl-tag">&lt;/iframe&gt;</span></code></pre>
+		</div>
+
+		<h2 id="audio">Embedding Audio</h2>
+
+		<p>The <code>&lt;audio&gt;</code> tag works just like <code>&lt;video&gt;</code>:</p>
+
+		<div class="code-block">
+			<div class="code-block__header">
+				<div class="code-block__dots"><span></span><span></span><span></span></div>
+				<span>audio player</span>
+			</div>
+			<pre><code><span class="hl-tag">&lt;audio</span> <span class="hl-attr">controls</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;source</span> <span class="hl-attr">src</span>=<span class="hl-val">"podcast-ep1.mp3"</span> <span class="hl-attr">type</span>=<span class="hl-val">"audio/mpeg"</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;source</span> <span class="hl-attr">src</span>=<span class="hl-val">"podcast-ep1.ogg"</span> <span class="hl-attr">type</span>=<span class="hl-val">"audio/ogg"</span><span class="hl-tag">&gt;</span>
+  Your browser doesn't support audio.
+<span class="hl-tag">&lt;/audio&gt;</span></code></pre>
+		</div>
+
+		<p>You can provide multiple <code>&lt;source&gt;</code> elements as fallbacks. The browser plays the first format it
+			supports. The text at the bottom only appears if the browser doesn't support the <code>&lt;audio&gt;</code>
+			element at all (extremely rare in modern browsers).</p>
+
+		<div class="callout callout--tip">
+			<p>MP3 is universally supported in all modern browsers. If you only provide one format, MP3 is the safe bet for
+				audio.</p>
+		</div>
+
+		<div class="challenge" id="challenge">
+			<p class="challenge__title">🏆 Mini Challenge</p>
+			<p>Create a "Photo Gallery" page that includes:</p>
+			<ol>
+				<li>At least three images (use placeholder images from <a href="https://picsum.photos"
+						style="color:var(--chw-sky);">picsum.photos</a> if you don't have your own)</li>
+				<li>Descriptive <code>alt</code> text for each image</li>
+				<li>At least one <code>&lt;figure&gt;</code> with a <code>&lt;figcaption&gt;</code></li>
+				<li>A YouTube video embed of a coding tutorial you enjoy</li>
+				<li><code>width</code> and <code>height</code> attributes on all images</li>
+			</ol>
+			<p>Bonus: try using the <code>&lt;picture&gt;</code> element — look it up on MDN! It lets you serve different
+				images for different screen sizes.</p>
+		</div>
+
+		<nav class="article-nav">
+			<a href="05-links-and-navigation.html">
+				<p class="article-nav__label">← Previous</p>
+				<p class="article-nav__title">Links & Navigation</p>
+			</a>
+			<a href="07-lists-and-tables.html">
+				<p class="article-nav__label">Next Article →</p>
+				<p class="article-nav__title">Lists & Tables</p>
+			</a>
+		</nav>
+
+	</main>
+
+	<footer class="chw-footer">
+		<p>Code<span>Her</span>Way — Learn to code. Your way. No gatekeeping.</p>
+	</footer>
+
+</body>
+
+</html>
